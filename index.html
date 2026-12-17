@@ -14,7 +14,7 @@
      IDEA: a proof sheet pinned up before the press run.
      PICTURE: three big direction titles, each set in its own treatment.
      COLOUR and TYPE: brand blue, yellow, ink on newsprint; Gibson with Figtree fallback.
-     LAYOUT: logo, three stacked direction rows, comparison table. */
+     LAYOUT: logo, three stacked direction rows, source note. */
   body { padding-bottom: 80px; }
   header { padding: 40px 0 32px; border-bottom: 6px solid var(--ink); }
   header img { width: min(100%, 420px); }
@@ -29,15 +29,9 @@
   .d3 h2 { font-weight: 900; font-style: italic; letter-spacing: -.035em; font-size: clamp(48px, 8vw, 112px); background-image: radial-gradient(var(--blue) 1.4px, transparent 1.8px); background-size: 7px 7px; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px var(--ink); }
   .dir p { font-size: 17px; }
   .dir .lead { font-weight: 800; }
-  table { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 16px; }
-  th, td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--ink-300); vertical-align: top; }
-  thead th { border-bottom: 3px solid var(--ink); font-weight: 900; }
-  tbody th { font-weight: 800; }
   .note { margin-top: 24px; font-size: 14px; color: var(--ink-600); max-width: 70ch; }
   @media (max-width: 760px) {
     .dir { grid-template-columns: minmax(0, 1fr); }
-    .scroll { overflow-x: auto; }
-    table { min-width: 620px; }
   }
 </style>
 </head>
@@ -61,19 +55,7 @@
     <div><p class="lead">Print leads.</p><p>A two-ink newspaper frame around real photos. The lead prints in from blue halftone dots and dissolves into the photo; halftone comes back only for Weekend Radar and the franchise stamps.</p></div>
   </section>
 
-  <div class="scroll">
-    <table>
-      <thead><tr><th></th><th>Extra! Extra!</th><th>Color Field</th><th>Press Run</th></tr></thead>
-      <tbody>
-        <tr><th>What leads</th><td>Giant type</td><td>Flat blue and yellow bands</td><td>Print vernacular: halftone moments, crop marks, inserts</td></tr>
-        <tr><th>Build cost on Lede</th><td>Low</td><td>Medium</td><td>Medium (halftone on a few slots only)</td></tr>
-        <tr><th>Daily editorial load</th><td>High: the splash needs a great headline</td><td>Low</td><td>Medium: picking the halftone moments</td></tr>
-        <tr><th>Best at</th><td>Big-news days, voice</td><td>Scanning sections, alt-weekly content</td><td>Distinctive look no peer has</td></tr>
-        <tr><th>Watch out for</th><td>Weak headlines look weak at 156px</td><td>Can read as a brand site</td><td>The halftone moments only work if they stay rare</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">Real headlines, bylines, dates and comment counts from thelostogle.com. Photos are the stories’ own images from thelostogle.com. Deks, the reader comment, podcast details and the sale meter are placeholders. Type is Gibson where installed, Figtree otherwise.</p>
+  <p class="note">Real headlines, bylines, dates and comment counts from thelostogle.com. Photos are the stories’ own images from thelostogle.com. Deks, the reader comment, podcast details and the sale meter are placeholders. Type is Gibson, loaded from Adobe Fonts.</p>
 </div>
 </body>
 </html>
