@@ -1,0 +1,4 @@
+# Client source docs and local tooling stay off the public site
+docs/
+.claude/
+.DS_Store

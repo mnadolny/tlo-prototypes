@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLO · Direction 2 · COLOR FIELD</title>
+<meta name="claude:search" content="Homepage design prototype for The Lost Ogle, an Oklahoma satire and news site, built from full-bleed flat color bands. A blue lead story band, a newsprint headline row, a newsprint story feed with topic pills and sticker-style callouts, yellow weekend events and food bands with duotone photos, an ink podcast band and a sticker subscribe offer.">
+<!-- Gibson: Adobe Fonts web kit -->
+<link rel="stylesheet" href="https://use.typekit.net/gxl0lup.css">
+<link rel="stylesheet" href="shared/tlo.css?v=4">
+<style>
+  /* ---------- Direction 2: color leads. Flat bands, hard edges, sticker UI. ---------- */
+  :root { --rule: 3px solid var(--ink); }
+  .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; text-wrap: balance; }
+  /* Smaller headlines step down to Bold (Gibson Bold / H4) so they read as text, not display */
+  h3.big, .tint h2.big { font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; }
+  .pill { display: inline-flex; align-items: center; border: 2px solid currentColor; border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  a.pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .sticker { display: inline-block; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r, -3deg)); }
+
+  /* Ribbon + header */
+  .ribbon { background: var(--ink); color: var(--paper); font-weight: 500; font-size: 14px; }
+  .ribbon .wrap { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 40px; text-align: center; }
+  .ribbon a { color: var(--yellow); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .head { border-bottom: var(--rule); }
+  .head .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; min-height: 96px; }
+  .head .logo img { width: 290px; }
+  .head nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 800; font-size: 16px; }
+  .head nav a:hover { color: var(--blue); }
+  .head .acct { display: flex; align-items: center; gap: 22px; font-weight: 800; }
+  .head .acct .sticker { background: var(--yellow); padding: 10px 16px; font-weight: 900; --r: -3deg; box-shadow: 4px 4px 0 var(--ink); }
+  .fyi { border-bottom: var(--rule); }
+  .fyi .wrap { display: flex; align-items: center; gap: 16px; min-height: 52px; font-weight: 500; }
+  .fyi b { background: var(--blue); color: var(--paper); font-weight: 900; padding: 2px 10px; }
+  .fyi a { font-weight: 800; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 2px; }
+
+  /* Band: blue lead */
+  .band { border-bottom: var(--rule); }
+  .blue { background: var(--blue); color: var(--paper); }
+  .lead .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; padding-block: 72px 80px; align-items: end; }
+  .lead .pill { color: var(--paper); }
+  .lead h1 { font-size: clamp(56px, 7.2vw, 108px); margin-top: 28px; }
+  .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 10px; }
+  .lead .dek { max-width: 36ch; margin-top: 28px; color: var(--blue-50); }
+  .lead .by { margin-top: 24px; font-weight: 700; font-size: 15px; display: flex; gap: 14px; align-items: center; }
+  .lead .by .chip { background: var(--yellow); }
+  .lead figure { position: relative; }
+  .lead figure img { width: 100%; aspect-ratio: 1; object-position: 76% center; object-fit: cover; border: var(--rule); }
+
+  /* Headline row under the lead: newsprint and ink, so the blue lead band stands alone */
+  .tint { background: var(--paper); color: var(--ink); }
+  .tint .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tint article { padding: 36px 32px 44px; border-left: 1px solid var(--ink-300); display: grid; gap: 14px; align-content: start; }
+  .tint article:first-child { border-left: 0; padding-left: 0; }
+  .tint .when { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-600); }
+  .tint h2 { font-size: clamp(26px, 2.4vw, 34px); }
+  .tint a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  /* Paper river */
+  .river { padding-block: 88px 104px; }
+  .river .wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px 64px; }
+  .river h2 { font-size: clamp(56px, 6vw, 88px); }
+  .river h2 small { display: block; font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--ink-600); margin-top: 14px; }
+  .bits { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 32px; border-bottom: var(--rule); }
+  .bits span { font-weight: 800; margin-right: 6px; }
+  .feed { list-style: none; }
+  .feed li { border-bottom: 1px solid var(--ink-300); }
+  .feed a { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; }
+  .feed .t { font-weight: 800; font-size: 14px; color: var(--blue); }
+  .feed h3 { font-size: 28px; }
+  .feed a:hover h3 { color: var(--blue); }
+  .feed .c { font-weight: 800; font-size: 14px; color: var(--ink-500); white-space: nowrap; }
+  .side { display: grid; gap: 56px; align-content: start; }
+  .ranked { border-top: var(--rule); }
+  .ranked h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; margin: 14px 0 6px; }
+  .ranked ol { list-style: none; }
+  .ranked li a { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ink-300); align-items: start; }
+  .ranked .n { font-weight: 900; font-size: 56px; line-height: .8; color: var(--blue); letter-spacing: -0.05em; }
+  .ranked h3 { font-size: 19px; line-height: 1.15; }
+  .ranked small { display: block; margin-top: 6px; font-weight: 700; font-size: 13px; color: var(--ink-500); }
+  .stickers { display: grid; gap: 28px; justify-items: start; }
+  .note { background: var(--yellow); padding: 26px; max-width: 360px; --r: 2.5deg; }
+  .note h3 { font-weight: 900; font-size: 15px; }
+  .note blockquote { font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0; }
+  .note cite { font-style: normal; font-size: 14px; font-weight: 500; }
+  .tip { background: var(--blue); color: var(--paper); padding: 20px 24px; --r: -4deg; font-weight: 800; font-size: 20px; line-height: 1.2; max-width: 300px; }
+  .tip a { display: inline-block; margin-top: 8px; color: var(--yellow); text-decoration: underline; font-size: 16px; }
+
+  /* Band: yellow */
+  .yellow { background: var(--yellow); }
+  .radar .wrap { padding-block: 88px; }
+  .radar .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; padding-bottom: 32px; border-bottom: var(--rule); }
+  .radar h2 { font-size: clamp(56px, 6.6vw, 96px); }
+  .radar .top p { max-width: 30ch; font-weight: 500; font-size: 18px; }
+  .radar .sticker { background: var(--paper); padding: 18px; --r: 3deg; display: grid; gap: 10px; }
+  .radar .sticker b { font-weight: 900; }
+  .radar .sticker .field input { height: 52px; }
+  .radar .sticker .field .btn { height: 52px; }
+  .picks { list-style: none; }
+  .picks a { display: grid; grid-template-columns: 220px 1fr 220px 56px; gap: 24px; align-items: center; padding: 26px 0; border-bottom: var(--rule); }
+  .picks .d { font-weight: 900; font-size: 56px; letter-spacing: -0.04em; line-height: .9; }
+  .picks .d small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 800; margin-top: 6px; }
+  .picks h3 { font-size: clamp(24px, 2.3vw, 34px); }
+  .picks .m { font-weight: 600; font-size: 15px; }
+  .picks .go { width: 56px; height: 56px; border: 3px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 22px; transition: background .12s, color .12s; }
+  .picks a:hover .go { background: var(--ink); color: var(--yellow); }
+  .culture .wrap { padding-block: 24px 96px; }
+  .culture h2 { font-size: clamp(48px, 5.4vw, 80px); padding: 56px 0 36px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .card { display: grid; gap: 14px; align-content: start; }
+  .card .img { position: relative; }
+  .card .img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: var(--rule); }
+  .card .img [data-stamp] { position: absolute; right: -16px; top: -22px; --size: 110px; transform: rotate(10deg); }
+  .card .k { font-weight: 800; font-size: 14px; }
+  .card h3 { font-size: 28px; }
+  .card a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  /* Band: ink podcast */
+  .ink { background: var(--ink); color: var(--paper); }
+  .podcast .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-block: 96px; align-items: center; }
+  .podcast h2 { font-size: clamp(64px, 7.6vw, 112px); color: var(--yellow); }
+  .podcast p { max-width: 34ch; margin-top: 24px; color: var(--ink-200); font-weight: 300; font-size: 21px; }
+  .podcast .ep { border: 3px solid var(--paper); padding: 28px; display: grid; gap: 20px; }
+  .podcast .ep .row { display: flex; align-items: center; gap: 20px; }
+  .podcast .ep img { width: 96px; }
+  .podcast .ep h3 { font-size: 28px; }
+  .podcast .ep .field input { background: var(--ink); color: var(--paper); border-color: var(--paper); }
+  .podcast .ep .field .btn { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+
+  /* Subscribe sticker on paper */
+  .ask { padding-block: 120px; overflow: hidden; }
+  .ask .wrap { display: grid; place-items: center; }
+  .ask .sticker { background: var(--blue); color: var(--paper); padding: 56px 64px; --r: -2deg; max-width: 980px; box-shadow: 14px 14px 0 var(--ink); text-align: center; }
+  .ask h2 { font-size: clamp(48px, 6vw, 88px); }
+  .ask h2 .hl { color: var(--ink); }
+  .ask p { font-weight: 500; font-size: 20px; margin: 24px auto 32px; max-width: 40ch; }
+  .ask .btn { --shadow: var(--ink); background: var(--yellow); color: var(--ink); }
+
+  .sticky { background: var(--paper); border-bottom: var(--rule); }
+  .sticky nav a:hover { color: var(--blue); }
+  .sticky .end .sticker { background: var(--yellow); padding: 7px 14px; font-weight: 900; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); --r: -3deg; }
+  .radar .wrap { position: relative; }
+  .radar form.sticker { width: min(460px, 100%); }
+
+  .foot { background: var(--blue); color: var(--paper); border-top: var(--rule); }
+  .foot .wrap { display: grid; grid-template-columns: 220px 1fr auto; gap: 56px; padding-block: 72px 40px; align-items: start; }
+  .foot img { width: 220px; }
+  .foot .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .foot .links a { color: var(--paper); }
+  .foot .links a:hover { background: var(--paper); color: var(--blue); border-color: var(--paper); }
+  .foot p { font-weight: 300; font-size: 20px; max-width: 22ch; }
+  .foot small { grid-column: 1 / -1; border-top: 2px solid var(--paper); padding-top: 18px; font-weight: 500; }
+
+  @media (max-width: 1080px) {
+    .head .wrap { grid-template-columns: 1fr auto; }
+    .head nav { grid-column: 1 / -1; grid-row: 2; padding-bottom: 18px; }
+    .river .wrap { grid-template-columns: 1fr; }
+    .side { grid-template-columns: 1fr 1fr; }
+    .picks a { grid-template-columns: 160px 1fr 56px; }
+    .picks .m { display: none; }
+
+  }
+  @media (max-width: 760px) {
+    .head .logo img { width: 200px; }
+    .head nav ul { flex-wrap: nowrap; white-space: nowrap; gap: 20px; font-size: 15px; }
+    .head .acct > a:first-child { display: none; }
+    .fyi .wrap { font-size: 14px; padding-block: 10px; }
+    .lead .wrap, .podcast .wrap, .tint .wrap, .cards, .side { grid-template-columns: minmax(0, 1fr); }
+    .podcast h2 { font-size: 52px; }
+    .radar .sticker { max-width: 100%; --r: 1.5deg; }
+    .podcast .ep { padding: 20px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .podcast .ep .row img { width: 64px; }
+    .podcast .ep .row { flex-wrap: wrap; }
+    .card .img [data-stamp] { right: -6px; }
+    .lead figure .sticker { left: 12px; }
+    .tint article { border-left: 0; border-top: 1px solid var(--ink-300); padding: 28px 0; }
+    .tint article:first-child { border-top: 0; }
+    .feed a { grid-template-columns: 1fr; gap: 6px; }
+    .feed h3 { font-size: 24px; }
+    .picks a { grid-template-columns: 1fr 56px; }
+    .picks .d { grid-column: 1 / -1; }
+    .ask .sticker { padding: 36px 24px; }
+    .foot .wrap { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  // Figma capture mode: lay the page out at exactly 1440px wide.
+  if (location.hash.includes('figmacapture')) { document.documentElement.style.cssText += 'width:1440px;max-width:1440px;'; document.head.insertAdjacentHTML('beforeend', '<style>.sticky{display:none!important}</style>'); }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duo-blue" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.098 0.4"/><feFuncG type="table" tableValues="0.098 0.647"/><feFuncB type="table" tableValues="0.078 1"/></feComponentTransfer>
+  </filter>
+  <filter id="duo-yellow" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.098 0.984"/><feFuncG type="table" tableValues="0.098 0.847"/><feFuncB type="table" tableValues="0.078 0.216"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="ribbon"><div class="wrap"><span>The Lost Ogle podcast launches in 2027.</span><a href="#podcast">Get on the list</a></div></div>
+<div class="sticky">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../assets/logos/tlo-logo-horizontal.svg" alt="The Lost Ogle"></a>
+    <nav aria-label="Sections, compact"><ul class="navscroll"><li><a href="#">Politics</a></li><li><a href="#">Law &amp; Order</a></li><li><a href="#">Food</a></li><li><a href="#">Arts &amp; Culture</a></li><li><a href="#radar">Weekend Radar</a></li><li><a href="#podcast">Podcast</a></li></ul></nav>
+    <div class="end"><a class="sticker" href="#subscribe">Subscribe</a></div>
+  </div>
+</div>
+<header class="head" data-mast>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../assets/logos/tlo-logo-horizontal.svg" alt="The Lost Ogle"></a>
+    <nav aria-label="Sections"><ul class="navscroll"><li><a href="#">Politics</a></li><li><a href="#">Law &amp; Order</a></li><li><a href="#">Food</a></li><li><a href="#">Arts &amp; Culture</a></li><li><a href="#radar">Weekend Radar</a></li><li><a href="#podcast">Podcast</a></li></ul></nav>
+    <div class="acct"><a href="#">Log in</a><a class="sticker" href="#subscribe">Subscribe</a></div>
+  </div>
+</header>
+<div class="fyi"><div class="wrap"><b>FYI</b><p>The Anniversary Sale ends tomorrow. Also, in case you missed it: <a href="#">Media Exposes Stitt’s Final Parting Grift</a></p></div></div>
+
+<main>
+  <section class="band blue lead" aria-label="Lead story">
+    <div class="wrap">
+      <div>
+        <a class="pill" href="#">Politics</a>
+        <h1 class="big"><a href="#">New County Commish Spends Fun Night in Jail</a></h1>
+        <p class="dek">Placeholder dek: A freshly sworn-in county commissioner gets the full Oklahoma County Jail experience. No reservation required.</p>
+        <p class="by">By Patrick, Dec. 8 <span class="chip">2 comments</span></p>
+      </div>
+      <figure>
+        <img src="../assets/photos/commish-jail.jpg" alt="">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint" aria-label="More politics">
+    <div class="wrap">
+      <article><a href="#"><p class="when">1 hr ago, Law &amp; Order</p><h2 class="big">Sara Polston Discovers One Person’s Vote Really Can Make a Difference</h2></a></article>
+      <article><a href="#"><p class="when">Yesterday, Law &amp; Order</p><h2 class="big">Cleveland County Deputy Fails at Being Functioning Alcoholic</h2></a></article>
+      <article><a href="#"><p class="when">3 days ago, Politics</p><h2 class="big">T.W. Shannon Takes Stand Against Latest Stitt Grift</h2></a></article>
+    </div>
+  </section>
+
+  <section class="river" aria-labelledby="river-h">
+    <div class="wrap">
+      <div class="bits">
+        <span>Running bits</span>
+        <a class="pill" href="#">Stitt grifts</a><a class="pill" href="#">Markwayne Mullin</a><a class="pill" href="#">Mugshots</a><a class="pill" href="#">Restaurant reviews</a><a class="pill" href="#">Brew Tour</a><a class="pill" href="#">Weekend Radar</a><a class="pill" href="#">Edmond</a><a class="pill" href="#">Holiday markets</a>
+      </div>
+      <div>
+        <h2 id="river-h" class="big">Fresh Ogle<small>Everything we’ve posted, newest first. Updated 12 minutes ago.</small></h2>
+        <ul class="feed">
+          <li><a href="#"><span class="t">3 hrs ago</span><h3 class="big">Best OKC Spots for Santa Photo Ops</h3><span class="c">Marisa</span></a></li>
+          <li><a href="#"><span class="t">6 days ago</span><h3 class="big">Jon Echols Unveils New AG Office Mugshot Lineup</h3><span class="c">9 comments</span></a></li>
+          <li><a href="#"><span class="t">6 days ago</span><h3 class="big">Weekend Radar: What to Do in OKC This Weekend</h3><span class="c">Beth</span></a></li>
+          <li><a href="#"><span class="t">7 days ago</span><h3 class="big">Roger Stone Sets His Sights on James Lankford</h3><span class="c">7 comments</span></a></li>
+          <li><a href="#"><span class="t">7 days ago</span><h3 class="big">5 Ways to Spot if Your Edmond Is Fake</h3><span class="c">1 comment</span></a></li>
+          <li><a href="#"><span class="t">8 days ago</span><h3 class="big">Oklahoma Beats Out Two Dozen States for Chance to Bury Nuclear Waste</h3><span class="c">7 comments</span></a></li>
+          <li><a href="#"><span class="t">9 days ago</span><h3 class="big">Oklahoma Freedom Caucus Clings to Relevance</h3><span class="c">2 comments</span></a></li>
+        </ul>
+      </div>
+      <aside class="side">
+        <section class="ranked" aria-labelledby="ranked-h">
+          <h2 id="ranked-h">Most talked about this week</h2>
+          <ol>
+            <li><a href="#"><span class="n">1</span><div><h3 class="big">Report: Markwayne Mullin Still a Buffoon</h3><small>11 comments</small></div></a></li>
+            <li><a href="#"><span class="n">2</span><div><h3 class="big">Jon Echols Unveils New AG Office Mugshot Lineup</h3><small>9 comments</small></div></a></li>
+            <li><a href="#"><span class="n">3</span><div><h3 class="big">Oklahoma Beats Out Two Dozen States for Chance to Bury Nuclear Waste</h3><small>7 comments</small></div></a></li>
+            <li><a href="#"><span class="n">4</span><div><h3 class="big">Roger Stone Sets His Sights on James Lankford</h3><small>7 comments</small></div></a></li>
+            <li><a href="#"><span class="n">5</span><div><h3 class="big">Markwayne Mullin Had a Rough Thanksgiving</h3><small>6 comments</small></div></a></li>
+          </ol>
+        </section>
+        <div class="stickers">
+          <section class="sticker note" aria-labelledby="note-h">
+            <h3 id="note-h">Reader comment of the day</h3>
+            <blockquote>“Placeholder: the day’s best comment, verbatim and unedited.”</blockquote>
+            <cite>Commenter name, on “New County Commish Spends Fun Night in Jail”</cite>
+          </section>
+          <div class="sticker tip">Saw something dumb at the Capitol?<br><a href="#">Send us a tip</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band yellow radar" id="radar" aria-labelledby="radar-h">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h2 id="radar-h" class="big">Weekend Radar</h2>
+          <p>Your OKC weekend, Dec. 12–14. Picked by people who actually leave the house.</p>
+        </div>
+        <form class="sticker" onsubmit="return false">
+          <b>Get the Radar every Thursday</b>
+          <div class="field"><label class="sr-only" for="radar-email">Email</label><input id="radar-email" type="email" placeholder="you@email.com"><button class="btn">Sign up</button></div>
+        </form>
+      </div>
+      <ul class="picks">
+        <li><a href="#"><span class="d">Fri<small>Dec. 12</small></span><h3 class="big">Best OKC Spots for Santa Photo Ops</h3><span class="m">Marisa, Events</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="#"><span class="d">Sat<small>Dec. 13</small></span><h3 class="big">Aura Farming for Santa at the Light Park</h3><span class="m">Marisa, Events</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="#"><span class="d">Sat–Sun<small>Dec. 13–14</small></span><h3 class="big">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="m">Marisa, Shopping</span><span class="go" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band yellow culture" aria-labelledby="culture-h">
+    <div class="wrap">
+      <h2 id="culture-h" class="big">Food, drink and culture</h2>
+      <div class="cards">
+        <article class="card"><a href="#"><div class="img"><img src="../assets/photos/juliette.jpg" alt=""><span data-stamp="TLO Restaurant Review" data-bg="#191914" data-fg="#FBD837" data-center="EAT" data-dots="true"></span></div></a><span class="k">Restaurant review, Louis Fowler</span><a href="#"><h3 class="big">TLO Restaurant Review: Juliette Oyster Bar and Steakhouse</h3></a></article>
+        <article class="card"><a href="#"><div class="img"><img src="../assets/photos/anthem-brew.jpg" alt=""><span data-stamp="TLO Brew Tour" data-bg="#0069FF" data-fg="#FFFFE8" data-center="SIP" data-dots="true"></span></div></a><span class="k">Brew Tour, Hugh</span><a href="#"><h3 class="big">TLO Brew Tour: Festivus and Other Feats of Taste at Anthem Brewing</h3></a></article>
+        <article class="card"><a href="#"><div class="img"><img src="../assets/photos/popup-markets.jpg" alt=""></div></a><span class="k">Events, Marisa</span><a href="#"><h3 class="big">The Best of OKC’s Holiday Pop-Up Markets</h3></a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink podcast" id="podcast" aria-labelledby="pod-h">
+    <div class="wrap">
+      <div>
+        <h2 id="pod-h" class="big">The Lost Ogle Podcast</h2>
+        <p>Placeholder: show name, hosts and cover art TBD. Launching in 2027. Same snark, now with audio.</p>
+      </div>
+      <form class="ep" onsubmit="return false">
+        <div class="row"><img src="../assets/logos/tlo-logomark-circle-blue.svg" alt=""><div><p class="meta" style="color:var(--yellow)">Episode 0, coming soon</p><h3 class="big">Tell me when it launches</h3></div></div>
+        <div class="field"><label class="sr-only" for="pod-email">Email</label><input id="pod-email" type="email" placeholder="you@email.com"><button class="btn">Notify me</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="ask" id="subscribe" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="sticker">
+        <h2 id="ask-h" class="big">Subscribe to skip the ads. <span class="hl">$29.99</span> a year.</h2>
+        <p>The Anniversary Sale ends Dec. 11. You keep us as independent as we can afford to be.</p>
+        <a class="btn" href="#">Subscribe for $29.99</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="../assets/logos/tlo-logo-stacked.svg" alt="The Lost Ogle">
+    <div>
+      <p>As independent as we can afford to be.</p>
+      <div class="links" style="margin-top:28px"><a class="pill" href="#">Politics</a><a class="pill" href="#">Law &amp; Order</a><a class="pill" href="#">Food</a><a class="pill" href="#">Arts &amp; Culture</a><a class="pill" href="#">Weekend Radar</a><a class="pill" href="#">Podcast</a><a class="pill" href="#">About</a><a class="pill" href="#">Advertise</a><a class="pill" href="#">Send a tip</a><a class="pill" href="#">Comment policy</a><a class="pill" href="#">Newsletters</a></div>
+    </div>
+    <span></span>
+    <small>© 2026 The Lost Ogle. Powered by Lede.</small>
+  </div>
+</footer>
+<script src="shared/stamps.js?v=2"></script>
+<script src="shared/chrome.js?v=2"></script>
+</body>
+</html>
