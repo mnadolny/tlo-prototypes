@@ -5,16 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TLO homepage directions</title>
-<meta name="claude:search" content="Index of three homepage design prototypes for The Lost Ogle, an Oklahoma satire and news site: EXTRA! EXTRA! (type leads), COLOR FIELD (color bands lead) and PRESS RUN (halftone printing leads). Each links to a full desktop and mobile prototype, with a short comparison of what leads, build cost and editorial load.">
 <!-- Gibson: Adobe Fonts web kit -->
 <link rel="stylesheet" href="https://use.typekit.net/gxl0lup.css">
-<link rel="stylesheet" href="prototypes/shared/tlo.css?v=4">
+<link rel="stylesheet" href="prototypes/shared/tlo.css?v=5">
 <style>
-  /* VOICE: snarky tabloid, but this page is a plain cover sheet.
-     IDEA: a proof sheet pinned up before the press run.
-     PICTURE: three big direction titles, each set in its own treatment.
-     COLOUR and TYPE: brand blue, yellow, ink on newsprint; Gibson with Figtree fallback.
-     LAYOUT: logo, three stacked direction rows, source note. */
   body { padding-bottom: 80px; }
   header { padding: 40px 0 32px; border-bottom: 6px solid var(--ink); }
   header img { width: min(100%, 420px); }
@@ -28,7 +22,6 @@
   .d2 h2 { font-weight: 900; letter-spacing: -.045em; font-size: clamp(48px, 8vw, 112px); }
   .d3 h2 { font-weight: 900; font-style: italic; letter-spacing: -.035em; font-size: clamp(48px, 8vw, 112px); background-image: radial-gradient(var(--blue) 1.4px, transparent 1.8px); background-size: 7px 7px; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px var(--ink); }
   .dir p { font-size: 17px; }
-  .dir .lead { font-weight: 800; }
   .note { margin-top: 24px; font-size: 14px; color: var(--ink-600); max-width: 70ch; }
   @media (max-width: 760px) {
     .dir { grid-template-columns: minmax(0, 1fr); }
@@ -39,23 +32,23 @@
 <div class="wrap">
   <header>
     <img src="assets/logos/tlo-logo-horizontal.svg" alt="The Lost Ogle">
-    <p>Three homepage directions, built as working prototypes. Same brand, same headlines; each one lets a different part of the brand lead.</p>
+    <p>Three homepage directions, built as working prototypes.</p>
   </header>
 
   <section class="dir d1">
     <h2><a href="prototypes/01-extra-extra.html">Extra! <span>Extra!</span></a></h2>
-    <div><p class="lead">Type leads.</p><p>The homepage is a tabloid front page. A big italic lead headline beside a full-color featured image, and Most Talked About ranked with huge numerals.</p></div>
+    <div><p>Styled like a tabloid front page, with a large italic lead headline and a numbered list of the most commented stories.</p></div>
   </section>
   <section class="dir d2">
     <h2><a href="prototypes/02-color-field.html">Color Field</a></h2>
-    <div><p class="lead">Color leads.</p><p>Full-bleed bands of flat color: blue for news, yellow for the weekend and food, ink for the podcast. Real photos, pill topics and sticker callouts.</p></div>
+    <div><p>Each section sits on its own full-width color: blue for the lead story, yellow for Weekend Radar and food, black for the podcast.</p></div>
   </section>
   <section class="dir d3">
     <h2><a href="prototypes/03-press-run.html">Press Run</a></h2>
-    <div><p class="lead">Print leads.</p><p>A two-ink newspaper frame around real photos. The lead prints in from blue halftone dots and dissolves into the photo; halftone comes back only for Weekend Radar and the franchise stamps.</p></div>
+    <div><p>Styled like a printed newspaper. The lead photo loads as blue halftone dots, then fades to full color. Weekend Radar uses a yellow halftone.</p></div>
   </section>
 
-  <p class="note">Real headlines, bylines, dates and comment counts from thelostogle.com. Photos are the stories’ own images from thelostogle.com. Deks, the reader comment, podcast details and the sale meter are placeholders. Type is Gibson, loaded from Adobe Fonts.</p>
+  <p class="note">Real headlines, bylines, dates and comment counts from thelostogle.com. Photos are the stories’ own images from thelostogle.com. The reader comment and podcast details are placeholders.</p>
 </div>
 </body>
 </html>

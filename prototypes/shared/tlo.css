@@ -63,7 +63,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .dek { font-weight: 300; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; }
 .meta { font-weight: 500; font-size: 14px; color: var(--ink-500); }
 .kicker { font-weight: 800; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-.kicker::before { content: "// "; }
 
 /* Brand devices */
 .hl {

@@ -5,10 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TLO · Direction 3 · PRESS RUN</title>
-<meta name="claude:search" content="Homepage design prototype for The Lost Ogle, an Oklahoma satire and news site, styled like a two-ink newspaper press run. Photos are rendered live as blue or yellow plus black halftone dot screens with crop and registration marks, alongside section fronts, a story feed, single-ink inserts, a weekend events plate, a podcast card and a clip-out subscription coupon.">
 <!-- Gibson: Adobe Fonts web kit -->
 <link rel="stylesheet" href="https://use.typekit.net/gxl0lup.css">
-<link rel="stylesheet" href="shared/tlo.css?v=4">
+<link rel="stylesheet" href="shared/tlo.css?v=5">
 <style>
   /* ---------- Direction 3: halftone leads. Two inks on newsprint. ---------- */
   .ital { font-weight: 900; font-style: italic; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; }
@@ -63,7 +62,7 @@
   .lead .kicker { color: var(--blue); }
   .lead h1 { font-size: clamp(48px, 6.4vw, 96px); margin-top: 14px; }
   .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
-  .lead aside { display: grid; gap: 18px; padding-left: 24px; border-left: 2px solid var(--ink); }
+  .lead aside { display: grid; gap: 18px; }
   .lead aside .meta b { color: var(--ink); }
 
   /* Section fronts */
@@ -85,10 +84,9 @@
 
   /* River + inserts */
   .river { padding-bottom: 104px; }
-  /* Fresh Ogle runs full width; Most Talked About and the reader comment sit side by side below it */
+  /* Latest runs full width; Most Talked About and the reader comment sit side by side below it */
   .river .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; }
   .river h2 { font-size: clamp(48px, 5vw, 72px); border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
-  .river h2 small { font-style: normal; font-weight: 500; font-size: 16px; letter-spacing: 0; color: var(--ink-600); margin-left: 14px; }
   .feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
   .feed a { display: grid; grid-template-columns: 1fr 112px; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--ink-300); }
   .feed .t { display: block; font-weight: 800; font-size: 13px; color: var(--blue); margin-bottom: 6px; }
@@ -122,7 +120,6 @@
   .radar .label p { font-weight: 600; font-size: 16px; margin-top: 6px; }
   .radar .picks { display: grid; grid-template-columns: repeat(3, 1fr) minmax(0, 1.2fr); gap: 32px; margin-top: 88px; }
   .radar .picks a { border-top: 6px solid var(--yellow); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
-  .radar .picks .d { font-weight: 900; font-style: italic; font-size: 40px; line-height: .9; letter-spacing: -0.04em; }
   .radar .picks h3 { font-size: 22px; }
   .radar .picks a:hover h3 { text-decoration: underline; }
   .radar form { display: grid; gap: 10px; align-content: start; border-top: 6px solid var(--ink); padding-top: 16px; }
@@ -136,13 +133,11 @@
   .pod img { width: 180px; }
   .pod .lab { font-weight: 800; color: var(--yellow); }
   .pod h2 { font-size: clamp(44px, 5vw, 76px); margin-top: 8px; }
-  .pod p { margin-top: 14px; color: var(--ink-200); font-weight: 300; font-size: 19px; max-width: 46ch; }
   .pod .btn { --shadow: var(--blue); }
 
   /* Coupon */
   .coupon-wrap { padding-bottom: 120px; }
   .coupon { border: 3px dashed var(--ink); padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; background: var(--yellow-100); position: relative; }
-  .coupon .clip { position: absolute; top: -14px; left: 40px; background: var(--paper); padding: 0 10px; font-weight: 800; font-size: 14px; }
   .coupon h2 { font-size: clamp(40px, 4.6vw, 68px); }
   /* Highlighter sits behind the glyphs only, so it never covers the line above */
   .coupon h2 .hl { padding: 0 .08em; background: linear-gradient(transparent 22%, var(--yellow) 22%, var(--yellow) 94%, transparent 94%); }
@@ -207,7 +202,7 @@
 
 <div class="folio">
   <div class="wrap">
-    <span class="date">Oklahoma City, Wednesday, Dec. 10, 2026</span>
+    <span class="date">Oklahoma City, Thursday, Dec. 10, 2026</span>
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <div class="right">
       <button class="toggle" type="button" aria-pressed="true"><i></i>Motion</button>
@@ -256,7 +251,6 @@
           <h1 class="ital"><a href="#">New County Commish Spends Fun Night in Jail</a></h1>
         </div>
         <aside>
-          <p class="dek">Placeholder dek: A freshly sworn-in county commissioner gets the full Oklahoma County Jail experience.</p>
           <p class="meta"><b>By Patrick</b>, Dec. 8. <span class="chip">2 comments</span></p>
         </aside>
       </div>
@@ -266,20 +260,20 @@
   <section class="fronts" aria-label="Section fronts">
     <div class="wrap">
       <section class="front blue" aria-labelledby="f1">
-        <header><h2 id="f1" class="ital">Politics &amp; Law</h2><a href="#">All politics</a></header>
+        <header><h2 id="f1" class="ital">Politics &amp; Law</h2><a href="#">See all</a></header>
         <a href="#">
           <div class="plate"><img src="../assets/photos/stitt-governor.jpg" alt=""></div>
           <h3 class="top ital">Media Exposes Stitt’s Final Parting Grift</h3>
         </a>
         <p class="meta">By Patrick, Dec. 4. 5 comments</p>
         <ul>
-          <li><a href="#"><h4>Sara Polston Discovers One Person’s Vote Really Can Make a Difference</h4><span>1 hr ago</span></a></li>
-          <li class="news"><a href="#"><img src="../assets/photos/deputy.jpg" alt=""><div><h4>Cleveland County Deputy Fails at Being Functioning Alcoholic</h4></div><span>Yesterday</span></a></li>
+          <li><a href="#"><h4>Sara Polston Discovers One Person’s Vote Really Can Make a Difference</h4><span>Yesterday</span></a></li>
+          <li class="news"><a href="#"><img src="../assets/photos/deputy.jpg" alt=""><div><h4>Cleveland County Deputy Fails at Being Functioning Alcoholic</h4></div><span>2 days ago</span></a></li>
           <li><a href="#"><h4>T.W. Shannon Takes Stand Against Latest Stitt Grift</h4><span>3 days ago</span></a></li>
         </ul>
       </section>
       <section class="front yellow" aria-labelledby="f2">
-        <header><h2 id="f2" class="ital">Food, Arts &amp; Events</h2><a href="#">All food &amp; culture</a></header>
+        <header><h2 id="f2" class="ital">Food, Arts &amp; Culture</h2><a href="#">See all</a></header>
         <a href="#">
           <div class="plate"><img src="../assets/photos/juliette.jpg" alt=""></div>
           <h3 class="top ital">TLO Restaurant Review: Juliette Oyster Bar and Steakhouse</h3>
@@ -297,9 +291,9 @@
   <section class="river" aria-labelledby="river-h">
     <div class="wrap">
       <div>
-        <h2 id="river-h" class="ital">Fresh Ogle <small>Newest first. Updated 12 minutes ago.</small></h2>
+        <h2 id="river-h" class="ital">Latest</h2>
         <div class="feed">
-          <a href="#"><div><span class="t">Events, 3 hrs ago</span><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3></div><img src="../assets/photos/santa.jpg" alt=""></a>
+          <a href="#"><div><span class="t">Events, yesterday</span><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3></div><img src="../assets/photos/santa.jpg" alt=""></a>
           <a href="#"><div><span class="t">Politics, 6 days ago</span><h3 class="hed">Jon Echols Unveils New AG Office Mugshot Lineup</h3></div><img src="../assets/photos/echols.jpg" alt=""></a>
           <a href="#"><div><span class="t">Politics, 7 days ago</span><h3 class="hed">Roger Stone Sets His Sights on James Lankford</h3></div><img src="../assets/photos/stone-lankford.jpg" alt=""></a>
           <a href="#"><div><span class="t">Everything else, 7 days ago</span><h3 class="hed">5 Ways to Spot if Your Edmond Is Fake</h3></div><img src="../assets/photos/edmond.jpg" alt=""></a>
@@ -310,7 +304,7 @@
       <div class="inserts">
         <section class="insert blue dots-blue" aria-labelledby="mt-h">
           <div class="panel">
-          <p class="lab" id="mt-h">Most talked about this week</p>
+          <p class="lab" id="mt-h">Most talked about</p>
           <ol>
             <li><a href="#"><span class="n">1</span><div><h3>Report: Markwayne Mullin Still a Buffoon</h3><small>11 comments</small></div></a></li>
             <li><a href="#"><span class="n">2</span><div><h3>Jon Echols Unveils New AG Office Mugshot Lineup</h3><small>9 comments</small></div></a></li>
@@ -323,7 +317,7 @@
         <section class="insert yellow dots-yellow" aria-labelledby="rc-h">
           <div class="panel">
             <p class="lab" id="rc-h">Reader comment of the day</p>
-            <blockquote>“Placeholder: the day’s best comment, verbatim and unedited.”</blockquote>
+            <blockquote>“Reader comment goes here.”</blockquote>
             <cite>Commenter name, on “New County Commish Spends Fun Night in Jail”</cite>
           </div>
         </section>
@@ -335,13 +329,13 @@
     <div class="wrap">
       <div class="plate">
         <canvas data-halftone="../assets/photos/weekend-radar.png" data-plate="#FBD837" data-cell="8" data-blur="1.5" data-fx="0.25" data-fy="0.35" role="img" aria-label="Halftone photo of a French bulldog in a Santa hat"></canvas>
-        <div class="label"><h2 id="radar-h" class="ital">Weekend Radar</h2><p>Your OKC weekend, Dec. 12–14</p></div>
+        <div class="label"><h2 id="radar-h" class="ital">Weekend Radar</h2><p>What to do in OKC this weekend, Dec. 11–13</p></div>
       </div>
       <div class="picks">
-        <a href="#"><span class="d">Fri</span><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3><span class="meta">Marisa, Events</span></a>
-        <a href="#"><span class="d">Sat</span><h3 class="hed">Aura Farming for Santa at the Light Park</h3><span class="meta">Marisa, Events</span></a>
-        <a href="#"><span class="d">Sat–Sun</span><h3 class="hed">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="meta">Marisa, Shopping</span></a>
-        <form onsubmit="return false"><b>Get the Weekend Radar in your inbox every Thursday.</b><div class="field"><label class="sr-only" for="radar-email">Email</label><input id="radar-email" type="email" placeholder="you@email.com"><button class="btn">Sign up</button></div></form>
+        <a href="#"><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3><span class="meta">By Marisa</span></a>
+        <a href="#"><h3 class="hed">Aura Farming for Santa at the Light Park</h3><span class="meta">By Marisa</span></a>
+        <a href="#"><h3 class="hed">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="meta">By Marisa</span></a>
+        <form onsubmit="return false"><b>Sign up for our free newsletter</b><div class="field"><label class="sr-only" for="radar-email">Email</label><input id="radar-email" type="email" placeholder="you@email.com"><button class="btn">Sign up</button></div></form>
       </div>
     </div>
   </section>
@@ -351,9 +345,8 @@
       <div class="card">
         <img src="../assets/logos/tlo-logomark-circle-blue.svg" alt="">
         <div>
-          <span class="lab">Launching in 2027</span>
+          <span class="lab">Coming in 2027</span>
           <h2 id="pod-h" class="ital">The Lost Ogle Podcast</h2>
-          <p>Placeholder: show name, hosts and cover art TBD. Same snark, now with audio.</p>
         </div>
         <a class="btn btn--yellow" href="#">Notify me</a>
       </div>
@@ -363,12 +356,11 @@
   <section class="coupon-wrap" id="subscribe" aria-labelledby="cp-h">
     <div class="wrap">
       <div class="coupon">
-        <span class="clip">Clip and save. Good through Dec. 11.</span>
         <div>
-          <h2 id="cp-h" class="ital">A whole year of The Lost Ogle for <span class="hl">$29.99</span></h2>
-          <p>Subscribers skip the ads and keep us as independent as we can afford to be.</p>
+          <h2 id="cp-h" class="ital">Get a full year of TLO for <span class="hl">$29.99</span></h2>
+          <p>Anniversary Sale. New subscribers only, through Dec.&nbsp;11.</p>
         </div>
-        <a class="btn" href="#">Subscribe for $29.99</a>
+        <a class="btn" href="#">Subscribe</a>
       </div>
     </div>
   </section>
@@ -377,8 +369,8 @@
 <footer class="foot">
   <div class="wrap">
     <img src="../assets/logos/tlo-logo-horizontal-white.svg" alt="The Lost Ogle">
-    <nav aria-label="Footer"><a href="#">About</a><a href="#">Advertise</a><a href="#">Send a tip</a><a href="#">Comment policy</a><a href="#">Newsletters</a><a href="#">Gift a subscription</a><a href="#">Contact</a></nav>
-    <div class="base"><span>© 2026 The Lost Ogle. Powered by Lede.</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <nav aria-label="Footer"><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Advertise</a><a href="#">Comment Policy</a><a href="#">Gift a subscription</a><a href="#">Tip Jar</a></nav>
+    <div class="base"><span>© 2026 The Lost Ogle. Made in partnership with Lede.</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   </div>
 </footer>
 
