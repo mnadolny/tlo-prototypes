@@ -1,6 +1,6 @@
 // Two-plate halftone renderer (canvas 2D).
 // A coarse ink dot base plus one color plate, each on its own screen angle,
-// printed on newsprint. Used for PRESS RUN images; any image can be the source.
+// printed on newsprint. Used for Version 3 images; any image can be the source.
 //
 // <canvas data-halftone="../assets/halftone/photo-newspaper-reader.png"
 //         data-plate="#0069FF" data-cell="9" data-resolve="true"></canvas>

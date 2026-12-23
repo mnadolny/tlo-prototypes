@@ -4,25 +4,18 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TLO · Direction 3 · PRESS RUN</title>
+<title>The Lost Ogle homepage: Version 3</title>
 <!-- Gibson: Adobe Fonts web kit -->
 <link rel="stylesheet" href="https://use.typekit.net/gxl0lup.css">
-<link rel="stylesheet" href="shared/tlo.css?v=5">
+<link rel="stylesheet" href="shared/tlo.css?v=7">
 <style>
-  /* ---------- Direction 3: halftone leads. Two inks on newsprint. ---------- */
+  /* ---------- Version 3: halftone leads. Two inks on newsprint. ---------- */
   .ital { font-weight: 900; font-style: italic; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; }
   .rule { border-top: 2px solid var(--ink); }
-  .dots-blue { background-image: radial-gradient(var(--blue) 1.3px, transparent 1.7px); background-size: 7px 7px; }
-  .dots-yellow { background-image: radial-gradient(var(--yellow) 2.2px, transparent 2.6px); background-size: 7px 7px; }
-  .dots-ink { background-image: radial-gradient(rgb(255 255 232 / .16) 1.3px, transparent 1.7px); background-size: 7px 7px; }
 
   /* Folio */
   .folio { border-bottom: 2px solid var(--ink); font-weight: 600; font-size: 13px; }
-  .folio .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 48px; }
-  .bars { display: flex; }
-  .bars i { width: 22px; height: 14px; }
-  .bars i:nth-child(1) { background: var(--ink); } .bars i:nth-child(2) { background: var(--blue); } .bars i:nth-child(3) { background: var(--yellow); }
-  .bars i:nth-child(4) { background: var(--ink-500); } .bars i:nth-child(5) { background: var(--blue-300); } .bars i:nth-child(6) { background: var(--yellow-100); }
+  .folio .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; min-height: 48px; }
   .folio .right { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
   .toggle { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px 4px 6px; background: none; cursor: pointer; font-weight: 700; font-size: 13px; }
   .toggle i { width: 26px; height: 14px; border-radius: 999px; background: var(--ink-300); position: relative; transition: background .15s; }
@@ -44,10 +37,6 @@
   /* Printed plates */
   .plate { position: relative; }
   .plate canvas { width: 100%; height: 100%; background: var(--paper); }
-  .plate::before, .plate::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; }
-  .plate::before { left: -14px; top: -14px; border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); }
-  .plate::after { right: -14px; bottom: -14px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .reg { position: absolute; width: 26px; height: 26px; }
 
   /* Lead */
   .lead { padding: 56px 0 96px; }
@@ -56,13 +45,11 @@
   .lead .plate canvas { position: absolute; inset: 0; z-index: 1; transition: opacity 1s ease; }
   .lead .plate canvas.revealed { opacity: 0; }
   .front .plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .lead .reg.r1 { right: -40px; top: 40px; }
-  .lead .reg.r2 { left: -40px; bottom: 40px; }
   .lead .copy { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; margin-top: 40px; align-items: end; }
   .lead .kicker { color: var(--blue); }
   .lead h1 { font-size: clamp(48px, 6.4vw, 96px); margin-top: 14px; }
   .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
-  .lead aside { display: grid; gap: 18px; }
+  .lead aside { display: grid; gap: 18px; padding-left: 24px; border-left: 2px solid var(--ink); }
   .lead aside .meta b { color: var(--ink); }
 
   /* Section fronts */
@@ -97,9 +84,7 @@
   .insert { padding: 28px; position: relative; }
   .insert .lab { font-weight: 800; font-size: 13px; }
   .insert.blue { border: 3px solid var(--blue); color: var(--blue); background-color: var(--paper); }
-  /* The ranked list and its label share one solid panel inside the dotted frame */
-  .insert.blue { padding: 40px; }
-  .insert.blue .panel { background: var(--paper); padding: 24px 24px 8px; position: relative; }
+  .insert.blue { padding: 36px 40px 24px; }
   .insert.blue .lab { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding-bottom: 14px; }
   .insert.blue ol { list-style: none; }
   .insert.blue li a { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--blue); }
@@ -107,7 +92,7 @@
   .insert.blue h3 { font-weight: 800; font-size: 18px; line-height: 1.15; }
   .insert.blue small { display: block; font-weight: 700; font-size: 12px; margin-top: 4px; }
   .insert.yellow { border: 3px solid var(--ink); padding: 40px; display: flex; }
-  .insert.yellow .panel { flex: 1; background: var(--paper); padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+  .insert.yellow .panel { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .insert.yellow .lab { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
   .insert.yellow blockquote { font-weight: 900; font-style: italic; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0; }
   .insert.yellow cite { font-style: normal; font-weight: 500; font-size: 14px; }
@@ -120,6 +105,7 @@
   .radar .label p { font-weight: 600; font-size: 16px; margin-top: 6px; }
   .radar .picks { display: grid; grid-template-columns: repeat(3, 1fr) minmax(0, 1.2fr); gap: 32px; margin-top: 88px; }
   .radar .picks a { border-top: 6px solid var(--yellow); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+  .radar .picks .d { font-weight: 900; font-style: italic; font-size: 40px; line-height: .9; letter-spacing: -0.04em; }
   .radar .picks h3 { font-size: 22px; }
   .radar .picks a:hover h3 { text-decoration: underline; }
   .radar form { display: grid; gap: 10px; align-content: start; border-top: 6px solid var(--ink); padding-top: 16px; }
@@ -169,8 +155,8 @@
     .pod .card { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .folio .wrap { grid-template-columns: 1fr auto; }
-    .folio .bars, .folio .date { display: none; }
+    .folio .wrap { grid-template-columns: 1fr; }
+    .folio .date { display: none; }
     .tabs ul { flex-wrap: nowrap; justify-content: flex-start; white-space: nowrap; }
     .tabs a { padding: 12px 14px; font-size: 14px; }
     .front li.news a { grid-template-columns: 96px 1fr; }
@@ -178,7 +164,6 @@
     .front li.news span { display: none; }
     .lead .copy, .feed, .coupon { grid-template-columns: 1fr; }
     .lead aside { padding-left: 0; border-left: 0; }
-    .lead .reg { display: none; }
     .radar .label { left: 16px; right: 16px; }
     .radar .picks { grid-template-columns: 1fr; }
     .pod .card, .coupon { padding: 28px; }
@@ -197,13 +182,11 @@
     <feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/>
     <feComponentTransfer><feFuncR type="table" tableValues="0.098 1"/><feFuncG type="table" tableValues="0.098 1"/><feFuncB type="table" tableValues="0.078 0.91"/></feComponentTransfer>
   </filter>
-  <symbol id="reg" viewBox="0 0 26 26"><circle cx="13" cy="13" r="8" fill="none" stroke="#191914" stroke-width="1"/><path d="M13 0v26M0 13h26" stroke="#191914" stroke-width="1"/><circle cx="13" cy="13" r="3" fill="#191914"/></symbol>
 </svg>
 
 <div class="folio">
   <div class="wrap">
     <span class="date">Oklahoma City, Thursday, Dec. 10, 2026</span>
-    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <div class="right">
       <button class="toggle" type="button" aria-pressed="true"><i></i>Motion</button>
       <a href="#">Log in</a>
@@ -242,8 +225,6 @@
       <div class="plate">
         <img class="photo" src="../assets/photos/commish-jail.jpg" alt="The new county commissioner, beside a jail booking area">
         <canvas data-halftone="../assets/photos/commish-jail.jpg" data-plate="#0069FF" data-cell="8" data-blur="1.5" data-fx="0.75" data-fy="0.3" data-resolve="true" data-reveal="true" aria-hidden="true"></canvas>
-        <svg class="reg r1" aria-hidden="true"><use href="#reg"/></svg>
-        <svg class="reg r2" aria-hidden="true"><use href="#reg"/></svg>
       </div>
       <div class="copy">
         <div>
@@ -251,6 +232,7 @@
           <h1 class="ital"><a href="#">New County Commish Spends Fun Night in Jail</a></h1>
         </div>
         <aside>
+          <p class="dek">Placeholder dek: A freshly sworn-in county commissioner gets the full Oklahoma County Jail experience.</p>
           <p class="meta"><b>By Patrick</b>, Dec. 8. <span class="chip">2 comments</span></p>
         </aside>
       </div>
@@ -302,7 +284,7 @@
         </div>
       </div>
       <div class="inserts">
-        <section class="insert blue dots-blue" aria-labelledby="mt-h">
+        <section class="insert blue" aria-labelledby="mt-h">
           <div class="panel">
           <p class="lab" id="mt-h">Most talked about</p>
           <ol>
@@ -314,7 +296,7 @@
           </ol>
           </div>
         </section>
-        <section class="insert yellow dots-yellow" aria-labelledby="rc-h">
+        <section class="insert yellow" aria-labelledby="rc-h">
           <div class="panel">
             <p class="lab" id="rc-h">Reader comment of the day</p>
             <blockquote>“Reader comment goes here.”</blockquote>
@@ -332,9 +314,9 @@
         <div class="label"><h2 id="radar-h" class="ital">Weekend Radar</h2><p>What to do in OKC this weekend, Dec. 11–13</p></div>
       </div>
       <div class="picks">
-        <a href="#"><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3><span class="meta">By Marisa</span></a>
-        <a href="#"><h3 class="hed">Aura Farming for Santa at the Light Park</h3><span class="meta">By Marisa</span></a>
-        <a href="#"><h3 class="hed">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="meta">By Marisa</span></a>
+        <a href="#"><span class="d">Fri</span><h3 class="hed">Best OKC Spots for Santa Photo Ops</h3><span class="meta">By Marisa</span></a>
+        <a href="#"><span class="d">Sat</span><h3 class="hed">Aura Farming for Santa at the Light Park</h3><span class="meta">By Marisa</span></a>
+        <a href="#"><span class="d">Sun</span><h3 class="hed">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="meta">By Marisa</span></a>
         <form onsubmit="return false"><b>Sign up for our free newsletter</b><div class="field"><label class="sr-only" for="radar-email">Email</label><input id="radar-email" type="email" placeholder="you@email.com"><button class="btn">Sign up</button></div></form>
       </div>
     </div>
@@ -370,7 +352,7 @@
   <div class="wrap">
     <img src="../assets/logos/tlo-logo-horizontal-white.svg" alt="The Lost Ogle">
     <nav aria-label="Footer"><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Advertise</a><a href="#">Comment Policy</a><a href="#">Gift a subscription</a><a href="#">Tip Jar</a></nav>
-    <div class="base"><span>© 2026 The Lost Ogle. Made in partnership with Lede.</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="base"><span>© 2026 The Lost Ogle. Made in partnership with Lede.</span></div>
   </div>
 </footer>
 

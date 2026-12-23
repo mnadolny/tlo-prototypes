@@ -97,12 +97,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border: 3px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 8px 8px 0 var(--shadow);
+  /* Solid extrusion down-right, like the logo's 3D type. Stacked 1px steps
+     fill the corners, so it reads as one block, not a box behind. */
+  box-shadow: 1px 1px 0 var(--shadow), 2px 2px 0 var(--shadow), 3px 3px 0 var(--shadow), 4px 4px 0 var(--shadow), 5px 5px 0 var(--shadow), 6px 6px 0 var(--shadow), 7px 7px 0 var(--shadow), 8px 8px 0 var(--shadow), 9px 9px 0 var(--shadow), 10px 10px 0 var(--shadow);
   cursor: pointer;
   transition: transform 0.12s, box-shadow 0.12s;
 }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--shadow); }
-.btn:active { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--shadow); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 1px 1px 0 var(--shadow), 2px 2px 0 var(--shadow), 3px 3px 0 var(--shadow), 4px 4px 0 var(--shadow), 5px 5px 0 var(--shadow), 6px 6px 0 var(--shadow), 7px 7px 0 var(--shadow), 8px 8px 0 var(--shadow), 9px 9px 0 var(--shadow), 10px 10px 0 var(--shadow), 11px 11px 0 var(--shadow), 12px 12px 0 var(--shadow); }
+.btn:active { transform: translate(6px, 6px); box-shadow: 1px 1px 0 var(--shadow), 2px 2px 0 var(--shadow), 3px 3px 0 var(--shadow), 4px 4px 0 var(--shadow); }
 .btn--yellow { background: var(--yellow); color: var(--ink); }
 
 .field { display: flex; max-width: 520px; }

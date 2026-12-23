@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TLO · Direction 2 · COLOR FIELD</title>
+<title>The Lost Ogle homepage: Version 2</title>
 <!-- Gibson: Adobe Fonts web kit -->
 <link rel="stylesheet" href="https://use.typekit.net/gxl0lup.css">
-<link rel="stylesheet" href="shared/tlo.css?v=5">
+<link rel="stylesheet" href="shared/tlo.css?v=7">
 <style>
-  /* ---------- Direction 2: color leads. Flat bands, hard edges, sticker UI. ---------- */
+  /* ---------- Version 2: color leads. Flat bands, hard edges, sticker UI. ---------- */
   :root { --rule: 3px solid var(--ink); }
   .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; text-wrap: balance; }
   /* Smaller headlines step down to Bold (Gibson Bold / H4) so they read as text, not display */
   h3.big, .tint h2.big { font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; }
   .pill { display: inline-flex; align-items: center; border: 2px solid currentColor; border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: 14px; white-space: nowrap; }
   a.pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .sticker { display: inline-block; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r, -3deg)); }
+  .sticker { display: inline-block; border: 3px solid var(--ink); box-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink), 6px 6px 0 var(--ink); transform: rotate(var(--r, -3deg)); }
 
   /* Ribbon + header */
   .ribbon { background: var(--ink); color: var(--paper); font-weight: 500; font-size: 14px; }
@@ -28,7 +28,7 @@
   .head nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 800; font-size: 16px; }
   .head nav a:hover { color: var(--blue); }
   .head .acct { display: flex; align-items: center; gap: 22px; font-weight: 800; }
-  .head .acct .sticker { background: var(--yellow); padding: 10px 16px; font-weight: 900; --r: -3deg; box-shadow: 4px 4px 0 var(--ink); }
+  .head .acct .sticker { background: var(--yellow); padding: 10px 16px; font-weight: 900; --r: -3deg; box-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink); }
 
   /* Band: blue lead */
   .band { border-bottom: var(--rule); }
@@ -37,7 +37,8 @@
   .lead .pill { color: var(--paper); }
   .lead h1 { font-size: clamp(56px, 7.2vw, 108px); margin-top: 28px; }
   .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 10px; }
-  .lead .by { margin-top: 36px; font-weight: 700; font-size: 15px; display: flex; gap: 14px; align-items: center; }
+  .lead .dek { max-width: 36ch; margin-top: 28px; color: var(--blue-50); }
+  .lead .by { margin-top: 24px; font-weight: 700; font-size: 15px; display: flex; gap: 14px; align-items: center; }
   .lead .by .chip { background: var(--yellow); }
   .lead figure { position: relative; }
   .lead figure img { width: 100%; aspect-ratio: 1; object-position: 76% center; object-fit: cover; border: var(--rule); }
@@ -56,6 +57,7 @@
   .river .wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px 64px; }
   .river h2 { font-size: clamp(56px, 6vw, 88px); }
   #river-h { padding-bottom: 20px; border-bottom: var(--rule); }
+  .bits { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--ink-300); }
   .feed { list-style: none; }
   .feed li { border-bottom: 1px solid var(--ink-300); }
   .feed a { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; }
@@ -64,14 +66,14 @@
   .feed a:hover h3 { color: var(--blue); }
   .feed .c { font-weight: 800; font-size: 14px; color: var(--ink-500); white-space: nowrap; }
   .side { display: grid; gap: 56px; align-content: start; }
-  .ranked { border-top: var(--rule); }
-  .ranked h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; margin: 14px 0 6px; }
+  /* Same height as the Latest heading, so the two lists start on one line */
+  .ranked h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; display: flex; align-items: flex-end; height: calc(clamp(56px, 6vw, 88px) * .92 + 23px); padding-bottom: 20px; border-bottom: 1px solid var(--ink-300); }
   .ranked ol { list-style: none; }
   .ranked li a { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ink-300); align-items: start; }
   .ranked .n { font-weight: 900; font-size: 56px; line-height: .8; color: var(--blue); letter-spacing: -0.05em; }
   .ranked h3 { font-size: 19px; line-height: 1.15; }
   .ranked small { display: block; margin-top: 6px; font-weight: 700; font-size: 13px; color: var(--ink-500); }
-  .stickers { display: grid; gap: 28px; justify-items: start; }
+  .stickers { display: grid; gap: 28px; justify-items: start; align-content: start; }
   .note { background: var(--yellow); padding: 26px; max-width: 360px; --r: 2.5deg; }
   .note h3 { font-weight: 900; font-size: 15px; }
   .note blockquote { font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0; }
@@ -90,7 +92,9 @@
   .radar .sticker .field input { height: 52px; }
   .radar .sticker .field .btn { height: 52px; }
   .picks { list-style: none; }
-  .picks a { display: grid; grid-template-columns: 1fr 220px 56px; gap: 24px; align-items: center; padding: 26px 0; border-bottom: var(--rule); }
+  .picks a { display: grid; grid-template-columns: 160px 1fr 220px 56px; gap: 24px; align-items: center; padding: 26px 0; border-bottom: var(--rule); }
+  .picks .d { font-weight: 900; font-size: 56px; letter-spacing: -0.04em; line-height: .9; }
+  .picks .d small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 800; margin-top: 6px; }
   .picks h3 { font-size: clamp(24px, 2.3vw, 34px); }
   .picks .m { font-weight: 600; font-size: 15px; }
   .picks .go { width: 56px; height: 56px; border: 3px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 22px; transition: background .12s, color .12s; }
@@ -121,7 +125,7 @@
   /* Subscribe sticker on paper */
   .ask { padding-block: 120px; overflow: hidden; }
   .ask .wrap { display: grid; place-items: center; }
-  .ask .sticker { background: var(--blue); color: var(--paper); padding: 56px 64px; --r: -2deg; max-width: 980px; box-shadow: 14px 14px 0 var(--ink); text-align: center; }
+  .ask .sticker { background: var(--blue); color: var(--paper); padding: 56px 64px; --r: -2deg; max-width: 980px; box-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink), 6px 6px 0 var(--ink), 7px 7px 0 var(--ink), 8px 8px 0 var(--ink), 9px 9px 0 var(--ink), 10px 10px 0 var(--ink), 11px 11px 0 var(--ink), 12px 12px 0 var(--ink), 13px 13px 0 var(--ink), 14px 14px 0 var(--ink); text-align: center; }
   .ask h2 { font-size: clamp(48px, 6vw, 88px); }
   .ask h2 .hl { color: var(--ink); background: linear-gradient(transparent 16%, var(--yellow) 16%, var(--yellow) 96%, transparent 96%); }
   .ask p { font-weight: 500; font-size: 20px; margin: 24px auto 32px; max-width: 40ch; }
@@ -129,7 +133,7 @@
 
   .sticky { background: var(--paper); border-bottom: var(--rule); }
   .sticky nav a:hover { color: var(--blue); }
-  .sticky .end .sticker { background: var(--yellow); padding: 7px 14px; font-weight: 900; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); --r: -3deg; }
+  .sticky .end .sticker { background: var(--yellow); padding: 7px 14px; font-weight: 900; font-size: 14px; box-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink); --r: -3deg; }
   .radar .wrap { position: relative; }
   .radar form.sticker { width: min(460px, 100%); }
 
@@ -146,8 +150,9 @@
     .head .wrap { grid-template-columns: 1fr auto; }
     .head nav { grid-column: 1 / -1; grid-row: 2; padding-bottom: 18px; }
     .river .wrap { grid-template-columns: 1fr; }
+    .ranked h2 { height: auto; padding-bottom: 14px; }
     .side { grid-template-columns: 1fr 1fr; }
-    .picks a { grid-template-columns: 1fr 56px; }
+    .picks a { grid-template-columns: 140px 1fr 56px; }
     .picks .m { display: none; }
 
   }
@@ -168,6 +173,7 @@
     .feed a { grid-template-columns: 1fr; gap: 6px; }
     .feed h3 { font-size: 24px; }
     .picks a { grid-template-columns: 1fr 56px; }
+    .picks .d { grid-column: 1 / -1; }
     .ask .sticker { padding: 36px 24px; }
     .foot .wrap { grid-template-columns: 1fr; }
   }
@@ -211,6 +217,7 @@
       <div>
         <a class="pill" href="#">Politics</a>
         <h1 class="big"><a href="#">New County Commish Spends Fun Night in Jail</a></h1>
+        <p class="dek">Placeholder dek: A freshly sworn-in county commissioner gets the full Oklahoma County Jail experience.</p>
         <p class="by">By Patrick, Dec. 8 <span class="chip">2 comments</span></p>
       </div>
       <figure>
@@ -229,6 +236,9 @@
 
   <section class="river" aria-labelledby="river-h">
     <div class="wrap">
+      <div class="bits">
+        <a class="pill" href="#">Stitt grifts</a><a class="pill" href="#">Markwayne Mullin</a><a class="pill" href="#">Mugshots</a><a class="pill" href="#">Restaurant reviews</a><a class="pill" href="#">Brew Tour</a><a class="pill" href="#">Weekend Radar</a><a class="pill" href="#">Edmond</a><a class="pill" href="#">Holiday markets</a>
+      </div>
       <div>
         <h2 id="river-h" class="big">Latest</h2>
         <ul class="feed">
@@ -277,9 +287,9 @@
         </form>
       </div>
       <ul class="picks">
-        <li><a href="#"><h3 class="big">Best OKC Spots for Santa Photo Ops</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="#"><h3 class="big">Aura Farming for Santa at the Light Park</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
-        <li><a href="#"><h3 class="big">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="#"><span class="d">Fri<small>Dec. 11</small></span><h3 class="big">Best OKC Spots for Santa Photo Ops</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="#"><span class="d">Sat<small>Dec. 12</small></span><h3 class="big">Aura Farming for Santa at the Light Park</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a href="#"><span class="d">Sun<small>Dec. 13</small></span><h3 class="big">The Best of OKC’s Holiday Pop-Up Markets</h3><span class="m">By Marisa</span><span class="go" aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
   </section>
